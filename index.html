@@ -156,14 +156,14 @@ function rv(id,el){id=decodeURIComponent(id);const p=RV.get(id);if(!p)return;con
  if(el){el.className=on?'':'primary';el.textContent=on?'⭐ Masukkan ke Materi Baru':'⭐ Sudah di Materi Baru'}}
 const br=s=>esc(s).replace(/\n/g,'<br>');
 /* ---- Navigasi ---- */
-const NAV=[['home','🏠 Beranda'],['terpandu','▶ Belajar Sekarang'],['jadwal','🗓 Jadwal'],['timer','⏱ Timer Belajar'],['srs','🧠 Ulang Hari Ini'],['latih','🧪 Latihan Khusus'],['cerita','📖 Cerita Hari Ini'],['gabung','🔗 Kanji Gabungan'],['target','🎯 Target Ujian'],['jlpt','📝 Ujian JLPT N5–N1'],['n3','🎓 Jalur Lulus N3'],['n4','🎯 Peta N4 Juli 2027'],['peta','🏆 Peta &amp; Pencapaian'],['kana','🔤 Kana'],['kanji','🈴 Kanji'],['vocab','📚 Daftar Kosakata'],['flashkanji','🃏 Flashcard Kanji'],['flashvocab','🃏 Flashcard Kosakata'],['quizkanji','📝 Soal Kanji'],['quizvocab','📝 Soal Kosakata'],['grammar','📖 Tata Bahasa'],['sentence','✍️ Buat Kalimat'],['gquiz','🧩 Latihan Grammar'],['shadow','🎧 Shadowing'],['review','🔁 Review'],['mock','📋 Simulasi Ujian'],['baca','📰 Membaca'],['dengar','👂 Mendengar'],['tulis','📝 Catatan Menulis'],['stat','📈 Statistik'],['tracker','📊 Perkembangan']];
+const NAV=[['home','🏠 Beranda'],['terpandu','▶ Belajar Sekarang'],['jadwal','🗓 Jadwal'],['timer','⏱ Timer Belajar'],['srs','🧠 Ulang Hari Ini'],['latih','🧪 Latihan Khusus'],['cerita','📖 Cerita Hari Ini'],['gabung','🔗 Kanji Gabungan'],['target','🎯 Target Ujian'],['jlpt','📝 Ujian JLPT N5–N1'],['n3','🎓 Jalur Lulus N3'],['n4','🎯 Peta N4 Juli 2027'],['peta','🏆 Peta &amp; Pencapaian'],['kana','🔤 Kana'],['kanji','🈴 Kanji'],['kanjicontoh','🈴 Kanji + Contoh'],['vocab','📚 Daftar Kosakata'],['flashkanji','🃏 Flashcard Kanji'],['flashvocab','🃏 Flashcard Kosakata'],['quizkanji','📝 Soal Kanji'],['quizvocab','📝 Soal Kosakata'],['grammar','📖 Tata Bahasa'],['sentence','✍️ Buat Kalimat'],['gquiz','🧩 Latihan Grammar'],['shadow','🎧 Shadowing'],['review','🔁 Review'],['mock','📋 Simulasi Ujian'],['baca','📰 Membaca'],['dengar','👂 Mendengar'],['tulis','📝 Catatan Menulis'],['stat','📈 Statistik'],['tracker','📊 Perkembangan']];
 const go=p=>{page=p;render()};
 const lvSel=(fn='')=>`<select onchange="level=this.value;${fn}render()">${LV.map(x=>`<option ${x===level?'selected':''}>${x}</option>`).join('')}</select>`;
 const pager=(v,p,t)=>`<div class="fcc"><button onclick="${v}=Math.max(0,${v}-1);render()">← Sebelumnya</button><span class="muted" style="align-self:center">Halaman ${p+1}/${t}</span><button class="primary" onclick="${v}=Math.min(${t-1},${v}+1);render()">Berikutnya →</button></div>`;
 function render(){batchRoll();if(st.day!==today()){st.day=today();st.today=0;save()}
  $('mode').innerHTML=[['id','🇮🇩 Mode Arti'],['jp','🇯🇵 Mode Jepang (tanpa arti)']].map(x=>`<button class="${M===x[0]?'active':''}" onclick="M='${x[0]}';st.mode=M;save();qz=null;fc.deck=[];render()">${x[1]}</button>`).join('')+`<button onclick="showWelcome(true)">👋</button><button onclick="st.marq=st.marq===false;save();applyT()">📣</button><button onclick="st.mascot=st.mascot===false;save();applyT()">🐾</button><select onchange="st.theme=this.value;save();applyT()">${[['light','☀️ Putih'],['dark','🌙 Gelap'],['sakura','🌸 Sakura'],['matcha','🍵 Matcha'],['sepia','📜 Sepia'],['ocean','🌊 Laut'],['soul','⚔️ Soul Society'],['onepiece','🏴‍☠️ One Piece'],['naruto','🍥 Naruto'],['dragonball','🐉 Dragon Ball'],['kimetsu','🗡️ Demon Slayer'],['jujutsu','🌀 Jujutsu Kaisen'],['aot','🛡️ Attack on Titan'],['mha','💥 My Hero Academia'],['sailor','🌙 Sailor Moon'],['ghibli','🍃 Ghibli'],['hxh','🎣 Hunter x Hunter'],['fma','⚗️ Fullmetal Alchemist'],['haikyuu','🏐 Haikyuu'],['eva','🤖 Evangelion'],['deathnote','📓 Death Note'],['chainsaw','🪚 Chainsaw Man'],['spyfamily','🕵️ Spy x Family'],['neon','🌃 Neon Cyber'],['sakuranight','🌸 Sakura Malam'],['sunset','🌅 Sunset'],['mint','🍃 Mint'],['coffee','☕ Kopi'],['midnight','🌌 Midnight']].map(x=>`<option value="${x[0]}" ${st.theme===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><select onchange="st.fs=+this.value;save();applyT()">${[[14,'Huruf kecil'],[15,'Huruf normal'],[17,'Huruf besar'],[19,'Huruf sangat besar']].map(x=>`<option value="${x[0]}" ${st.fs===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`;
  $('nav').innerHTML=NAV.map(x=>`<button class="${page===x[0]?'active':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');
- const a=$('app');({home,terpandu,kana,kanji,vocab,grammar,review,tracker,sentence,gquiz,shadow,jadwal,timer,srs,mock,latih,cerita,gabung,target,n3,n4,jlpt,peta,baca,dengar,tulis,stat,flashkanji:()=>flash(a,'kanji'),flashvocab:()=>flash(a,'vocab'),quizkanji:()=>quiz(a,'kanji'),quizvocab:()=>quiz(a,'vocab')}[page]||home)(a);gbarUpdate();pgLabel();bnavUpdate()}
+ const a=$('app');({home,terpandu,kana,kanji,kanjicontoh,vocab,grammar,review,tracker,sentence,gquiz,shadow,jadwal,timer,srs,mock,latih,cerita,gabung,target,n3,n4,jlpt,peta,baca,dengar,tulis,stat,flashkanji:()=>flash(a,'kanji'),flashvocab:()=>flash(a,'vocab'),quizkanji:()=>quiz(a,'kanji'),quizvocab:()=>quiz(a,'vocab')}[page]||home)(a);gbarUpdate();pgLabel();bnavUpdate()}
 function home(a){const p=Math.min(100,Math.round(st.today/st.goal*100));
  a.innerHTML=bannerHTML()+`<div class="grid"><div class="card"><h2>🎯 Target hari ini</h2><div class="stat">${st.today}/${st.goal}</div><div class="progress"><div class="bar" style="width:${p}%"></div></div><p>${p>=100?'Target tercapai 🔥':'Lanjutkan belajar.'}</p><button class="primary" onclick="go('quizvocab')">▶ Latihan Soal</button><button onclick="dataMsg='Memuat ulang...';render();loadOnline();loadWk(true)">↻ Muat Ulang Data</button></div><div class="card"><h2>🔥 Konsistensi</h2><div class="stat">${st.streak} hari</div></div><div class="card"><h2>📈 Akurasi</h2><div class="stat">${st.total?Math.round(st.correct/st.total*100):0}%</div><p>${st.correct} benar dari ${st.total}.</p></div></div><div class="card" style="margin-top:12px"><h2>Alur belajar</h2><p>① 🈴 Baca Kanji &amp; 📚 Kosakata → ② ✍️ Tulis di buku → ③ 🃏 Flashcard → ④ 📝 Soal bacaan → ⑤ ⭐ Review per tanggal → ⑥ Buat 1 kalimat sendiri.</p><p class="source">Sumber: 📘 WkwkJepang N5–N3 (belajar), 📝 OpenJLPT N5–N1 (soal; N2–N1 juga belajar), kanji dari OpenJLPT + kanji-data. Mode Arti menampilkan arti Indonesia; Mode Jepang tanpa arti. ${esc(wkMsg)} ${esc(dataMsg)}</p></div>`}
 const RO='a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n'.split(' '),HG=[...'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'];
@@ -172,6 +172,42 @@ function kana(a){const t=k=>`<div class="table">${HG.map((c,i)=>`<div class="kan
 let kp=0,KL=[];
 function kanji(a){const f=kL(),tp=Math.max(1,Math.ceil(f.length/60));kp=Math.min(kp,tp-1);KL=f.slice(kp*60,kp*60+60);
  a.innerHTML=`<div class="card"><div class="row"><h2 style="margin-right:auto">🈴 Kanji ${level}</h2>${lvSel('kp=0;')}<span class="pill">${f.length} data</span></div><p class="muted">Klik Kanji untuk bacaan dan cara menulis. ${esc(dataMsg)}</p><div class="grid" style="margin-top:12px">${KL.map((x,i)=>`<button class="card" onclick="kd(${i})" style="text-align:center"><div class="big">${esc(x.character)}</div>${M==='id'?`<p><b>Arti:</b> ${esc(mean(x))}</p>`:''}<p><b>On:</b> ${esc((x.onyomi||[]).join('、')||'—')}<br><b>Kun:</b> ${esc((x.kunyomi||[]).join('、')||'—')}</p><small>Coretan: ${x.strokes??'—'}</small></button>`).join('')||'<p class="muted">Data belum termuat.</p>'}</div>${pager('kp',kp,tp)}</div>`;if(M==='id')lazyTr(KL)}
+let kexQ='',kexP=0;
+function kanjicontoh(a){
+ const all=kL(),q=kexQ.trim().toLowerCase();
+ let f=all.map(k=>{
+  const pool=sV().filter(v=>v.level===level&&v.word&&v.word.includes(k.character)&&v.word!==k.character);
+  const seen=new Set();
+  const examples=pool.filter(v=>{
+   const id=v.word+'|'+(v.reading||'');
+   if(seen.has(id))return false;
+   seen.add(id);return true;
+  });
+  return {...k,examples};
+ });
+ if(q)f=f.filter(k=>(k.character+' '+(k.onyomi||[]).join(' ')+' '+(k.kunyomi||[]).join(' ')+' '+k.examples.map(v=>v.word+' '+(v.reading||'')+' '+mean(v)).join(' ')).toLowerCase().includes(q));
+ const total=f.length,tp=Math.max(1,Math.ceil(total/30));
+ kexP=Math.min(kexP,tp-1);
+ const shown=f.slice(kexP*30,kexP*30+30);
+ a.innerHTML=`<div class="card">
+ <div class="row"><h2 style="margin-right:auto">🈴 Kanji + Contoh ${level}</h2>${lvSel('kexP=0;')}<span class="pill">${total} kanji</span></div>
+ <p class="muted">Daftar kanji sama persis dengan menu Kanji. Contoh kosakata diambil dari data WkwkJepang dan OpenJLPT yang tersedia pada level ini.</p>
+ <div class="row" style="margin-top:10px">
+ <input id="kexSearch" value="${esc(kexQ)}" placeholder="Cari kanji, kosakata, atau bacaan..." style="flex:1;min-width:200px" onkeydown="if(event.key==='Enter'){kexQ=this.value;kexP=0;render()}">
+ <button onclick="kexQ=$('kexSearch').value;kexP=0;render()">🔎 Cari</button>
+ <button onclick="kexQ='';kexP=0;render()">Reset</button></div>
+ <div class="grid" style="margin-top:12px">${shown.map(k=>`<div class="card">
+ <div class="row"><div class="big" style="font-size:52px;margin-right:8px">${esc(k.character)}</div><div><span class="pill">${esc(k.level)}</span>
+ <div><b>On:</b> ${esc((k.onyomi||[]).join('、')||'—')}</div>
+ <div><b>Kun:</b> ${esc((k.kunyomi||[]).join('、')||'—')}</div>
+ ${M==='id'?`<div><b>Arti:</b> ${esc(mean(k))}</div>`:''}</div></div>
+ <hr><b>Contoh kosakata</b>
+ ${k.examples.length?k.examples.slice(0,6).map(v=>`<div class="day" style="margin-top:7px"><div class="row"><b class="ja">${esc(v.word)}</b><button style="padding:4px 8px" onclick="spk('${encodeURIComponent(v.reading||v.word)}')">🔊</button></div><div>${esc(v.reading||'Bacaan belum tersedia')}</div>${M==='id'?`<div><b>Arti:</b> ${esc(mean(v))}</div>`:''}</div>`).join(''):'<p class="muted">Contoh kosakata untuk kanji ini belum tersedia pada data level ini.</p>'}
+ </div>`).join('')||'<p class="muted">Data kanji belum termuat.</p>'}</div>
+ ${pager('kexP',kexP,tp)}
+ <p class="source">${esc(dataMsg)} ${esc(wkMsg)}</p></div>`;
+ if(M==='id')lazyTr(shown.flatMap(k=>[k,...k.examples.slice(0,6)]));
+}
 function kd(i){const x=KL[i],m=document.createElement('div');m.style.cssText='position:fixed;inset:0;background:#0f172ab8;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px';m.onclick=e=>{if(e.target===m)m.remove()};
  m.innerHTML=`<div class="card" style="width:min(680px,96vw);max-height:92vh;overflow:auto;text-align:center"><button onclick="this.parentNode.parentNode.remove()">✕ Tutup</button><div class="big" style="font-size:110px">${esc(x.character)}</div><button onclick="spk('${encodeURIComponent(kSay(x))}')">🔊 Suara</button><div class="row" style="justify-content:center"><span class="pill">${x.level}</span><span class="pill">${x.strokes??'—'} coretan</span></div>${M==='id'?`<p><b>Arti:</b> ${esc(mean(x))}</p>`:''}<p><b>Onyomi:</b> ${esc((x.onyomi||[]).join('、')||'—')}<br><b>Kunyomi:</b> ${esc((x.kunyomi||[]).join('、')||'—')}</p><h3>✍️ Tata cara penulisan</h3><img class="stroke" src="${stroke(x.character)}" alt="" onerror="this.outerHTML='<p class=warn>Diagram belum dapat dimuat.</p>'"><p class="ok">Ikuti angka 1 sampai ${x.strokes??'?'} pada diagram.</p><div class="fcc">${rvBtn(kItem(x))}</div></div>`;document.body.appendChild(m)}
 let vl='all',vq='',vp=0;
