@@ -122,4 +122,5 @@ const lazyTr=items=>trAll(items).then(n=>{if(n)render()});
 
 /* ---- Data (hanya bahasa Jepang: kanji + onyomi/kunyomi, kosakata + bacaan) ---- */
 const toK=s=>String(s||'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
-const OJ=['https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://fastly.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://gcore.jsde
+const OJ=['https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://fastly.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://gcore.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://raw.githubusercontent.com/evanclan/OpenJLPT/main/data/json/'];
+const
