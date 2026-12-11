@@ -1,3 +1,5 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N5–N1</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111827">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#172033;font:15px system-ui,Arial}header{background:#111827;color:#fff;padding:18px;position:sticky;top:0;z-index:5}h1{margin:0 0 4px}.sub{opacity:.78}nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}button,input,select{font:inherit}button{border:0;border-radius:9px;padding:10px 13px;cursor:pointer;background:#e8ebf2}button.active,.primary{background:#2563eb;color:#fff}main{max-width:1120px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:#fff;border:1px solid #e4e7ec;border-radius:15px;padding:16px;box-shadow:0 2px 8px #00000008}
 /* Kartu interaktif kanji dan kosakata */
@@ -120,5 +122,4 @@ const lazyTr=items=>trAll(items).then(n=>{if(n)render()});
 
 /* ---- Data (hanya bahasa Jepang: kanji + onyomi/kunyomi, kosakata + bacaan) ---- */
 const toK=s=>String(s||'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
-const OJ=['https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://fastly.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://gcore.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://raw.githubusercontent.com/evanclan/OpenJLPT/main/data/json/'];
-const KD=['https://cdn.jsdelivr.net/gh/davidluzgouveia/kanji-data@master/kanji.json','https://fastly.jsdelivr.net/gh/davidluzgouveia/kanji-data@master/kanji.json','https://gcore.jsdelivr.net/gh/davidluzgouveia/kanji-data@master/kanji.json','http
+const OJ=['https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://fastly.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/','https://gcore.jsde
